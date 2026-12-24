@@ -81,13 +81,6 @@
     .photo-card:hover .photo-card-img {
       transform: scale(1.04);
     }
-
-    /* Interactive Dropzone highlight when dragging image over box */
-    .dropzone-active {
-      border-color: #C89B6E !important;
-      box-shadow: 0 0 0 3px rgba(200, 155, 110, 0.35) !important;
-      transform: scale(1.01);
-    }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-amberGlow/30 selection:text-warmSand">
@@ -215,38 +208,26 @@
           </div>
         </div>
 
-        <!-- Right Photographer Portrait Frame (5 cols on lg) — Using 45.jpg -->
+        <!-- Right Photographer Portrait Frame (5 cols on lg) — Ganti 'src' langsung di kode ini -->
         <div class="lg:col-span-5 order-1 lg:order-2">
           <div class="relative mx-auto max-w-md lg:max-w-none">
             <!-- Warm Amber & Deep Pine Ambient Halo -->
             <div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-pine/40 via-transparent to-amberGlow/25 blur-xl opacity-80 pointer-events-none"></div>
 
-            <!-- Editorial Portrait Card -->
-            <div class="relative rounded-[1.75rem] overflow-hidden border border-white/15 bg-charcoal p-2.5 shadow-2xl group">
-              <div class="relative rounded-[1.25rem] overflow-hidden aspect-[3/4]">
+            <!-- Editorial Portrait Card (Static — hanya diubah lewat kode) -->
+            <div class="relative rounded-[1.75rem] overflow-hidden border border-white/15 bg-charcoal p-2.5 shadow-2xl">
+              <div class="relative rounded-[1.25rem] overflow-hidden aspect-[3/4] bg-obsidian">
                 <img
                   id="hero-portrait-img"
                   src="45.jpg"
-                  alt="Potret utama fotografer Dian Saputra duduk bersandar pada dinding bertekstur dengan pencahayaan dramatis"
-                  onerror="this.src='rb.jpg'"
+                  alt="Potret utama fotografer Desnos Abibararah"
                   class="w-full h-full object-cover object-center transition-all duration-500"
                 />
                 <!-- Subtle Bottom Gradient for Caption Legibility -->
                 <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent pointer-events-none"></div>
 
-                <!-- Interactive Upload Button so you can load your local 45.jpg / test.jpg directly in Preview -->
-                <label
-                  for="upload-portrait"
-                  title="Pilih file foto dari perangkat Anda untuk ditampilkan langsung"
-                  class="absolute top-4 right-4 z-20 cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-obsidian/80 hover:bg-amberGlow text-warmSand hover:text-obsidian border border-white/15 backdrop-blur-md text-xs font-mono transition-all shadow-lg"
-                >
-                  <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
-                  <span>Ganti Foto</span>
-                </label>
-                <input id="upload-portrait" type="file" accept="image/*" class="hidden" />
-
                 <!-- Floating Editorial Badge inside Portrait -->
-                <div class="absolute bottom-4 inset-x-4 p-4 rounded-xl bg-obsidian/75 backdrop-blur-md border border-white/10 flex items-center justify-between">
+                <div class="absolute bottom-4 inset-x-4 p-4 rounded-xl bg-obsidian/80 backdrop-blur-md border border-white/10 flex items-center justify-between pointer-events-none">
                   <div>
                     <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-amberGlow">The Photographer</p>
                     <p class="font-serif text-lg text-warmSand mt-0.5">Desnos Abibararah</p>
@@ -266,9 +247,11 @@
     <!-- SELECTED WORKS SECTION -->
     <section id="work" class="py-20 md:py-28 px-5 sm:px-8 max-w-7xl mx-auto border-t border-white/[0.06]">
       <!-- Section Header & Category Filter -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
         <div class="space-y-3">
-          <p class="font-mono text-xs uppercase tracking-[0.25em] text-amberGlow">Selected Archive (04 Works)</p>
+          <p id="works-count-label" class="font-mono text-xs uppercase tracking-[0.25em] text-amberGlow">
+            Selected Archive (04 Works)
+          </p>
           <h2 class="font-serif text-3xl sm:text-5xl text-warmSand font-normal">
             Kurasi Karya Terpilih
           </h2>
@@ -281,194 +264,24 @@
         <div class="flex flex-wrap items-center gap-2.5" role="tablist" aria-label="Filter kategori fotografi">
           <button
             data-filter="all"
-            class="filter-btn active px-5 py-2.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all duration-300 bg-amberGlow text-obsidian font-medium"
+            class="filter-btn active px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all duration-300 bg-amberGlow text-obsidian font-medium"
           >
-            All Works (4)
+            All Works
           </button>
           <button
             data-filter="wildlife"
-            class="filter-btn px-5 py-2.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all duration-300 bg-charcoal text-ashGray border border-white/10 hover:border-amberGlow/40 hover:text-warmSand"
+            class="filter-btn px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all duration-300 bg-charcoal text-ashGray border border-white/10 hover:border-amberGlow/40 hover:text-warmSand"
           >
-            Wildlife &amp; Macro (3)
+            Wildlife &amp; Macro
           </button>
           <button
             data-filter="street"
-            class="filter-btn px-5 py-2.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all duration-300 bg-charcoal text-ashGray border border-white/10 hover:border-amberGlow/40 hover:text-warmSand"
+            class="filter-btn px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all duration-300 bg-charcoal text-ashGray border border-white/10 hover:border-amberGlow/40 hover:text-warmSand"
           >
-            Street Documentary (1)
+            Street Documentary
           </button>
         </div>
       </div>
-
-      <!-- Asymmetric Editorial Gallery Grid -->
-      <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start">
-        <!-- ITEM 1: 14.jpg (Wildlife & Macro — Nocturnal Tree Frog) -->
-        <article
-          data-category="wildlife"
-          data-index="0"
-          class="photo-card group md:col-span-7 cursor-pointer rounded-3xl bg-charcoal/80 border border-white/10 overflow-hidden shadow-2xl transition-all duration-500 hover:border-amberGlow/40"
-        >
-          <div class="relative overflow-hidden aspect-[4/5] bg-obsidian">
-            <img
-              src="14.jpg"
-              alt="Katak cokelat bertengger di batang vertikal pada malam hari — Karya DS"
-              onerror="this.src='https://placehold.co/800x1000/121614/C89B6E?text=Nocturnal+Sentinel+(14.jpg)'"
-              class="photo-card-img w-full h-full object-cover"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-black/20 opacity-80 group-hover:opacity-60 transition-opacity"></div>
-
-            <!-- Top Pill Tags -->
-            <div class="absolute top-4 inset-x-4 flex items-center justify-between">
-              <span class="px-3.5 py-1 rounded-full bg-obsidian/75 backdrop-blur-md border border-white/10 font-mono text-[11px] uppercase tracking-wider text-warmSand">
-                Wildlife &amp; Macro
-              </span>
-              <span class="w-9 h-9 rounded-full bg-obsidian/75 backdrop-blur-md border border-white/10 flex items-center justify-center text-warmSand group-hover:bg-amberGlow group-hover:text-obsidian transition-colors">
-                <i data-lucide="maximize-2" class="w-4 h-4"></i>
-              </span>
-            </div>
-
-            <!-- Bottom Metadata Overlay -->
-            <div class="absolute bottom-5 inset-x-5 sm:bottom-7 sm:inset-x-7">
-              <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] text-amberGlow mb-2">
-                <span>90mm Macro</span>
-                <span>•</span>
-                <span>f/2.8</span>
-        <!-- Right Photographer Portrait Frame (5 cols on lg) — Direct Click & Drag-and-Drop Box -->
-        <div class="lg:col-span-5 order-1 lg:order-2">
-          <div class="relative mx-auto max-w-md lg:max-w-none">
-            <!-- Warm Amber & Deep Pine Ambient Halo -->
-            <div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-pine/40 via-transparent to-amberGlow/25 blur-xl opacity-80 pointer-events-none"></div>
-
-            <!-- Editorial Portrait Dropzone Card -->
-            <div
-              id="portrait-dropzone"
-              role="button"
-              tabindex="0"
-              aria-label="Klik atau seret foto untuk mengganti potret utama fotografer"
-              class="relative rounded-[1.75rem] overflow-hidden border border-dashed border-amberGlow/40 hover:border-amberGlow bg-charcoal p-2.5 shadow-2xl group cursor-pointer transition-all duration-300"
-            >
-              <div class="relative rounded-[1.25rem] overflow-hidden aspect-[3/4] bg-obsidian">
-                <img
-                  id="hero-portrait-img"
-                  src="45.jpg"
-                  alt="Potret utama fotografer Dian Saputra"
-                  onerror="this.classList.add('opacity-0')"
-                  class="w-full h-full object-cover object-center transition-all duration-500"
-                />
-
-                <!-- Always-Accessible Visual Dropzone Frame & Center Prompt -->
-                <div
-                  id="portrait-placeholder-overlay"
-                  class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-obsidian/55 group-hover:bg-obsidian/70 transition-all duration-300"
-                >
-                  <div class="w-14 h-14 rounded-2xl bg-charcoal/90 border border-amberGlow/50 flex items-center justify-center text-amberGlow mb-3 shadow-xl group-hover:scale-110 transition-transform">
-                    <i data-lucide="camera" class="w-6 h-6"></i>
-                  </div>
-                  <p class="font-serif text-xl sm:text-2xl text-warmSand">
-                    Kotak Foto Profil Anda
-                  </p>
-                  <p class="text-xs text-ashGray mt-1.5 max-w-[230px] leading-relaxed">
-                    Klik kotak ini atau seret (<span class="text-amberGlow">drag &amp; drop</span>) foto pertama Anda ke sini
-                  </p>
-                  <span class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amberGlow text-obsidian font-mono text-[11px] font-medium uppercase tracking-wider shadow-lg">
-                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                    <span>Pilih / Ganti Foto</span>
-                  </span>
-                </div>
-
-                <!-- Subtle Bottom Gradient for Caption Legibility -->
-                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent pointer-events-none"></div>
-
-                <!-- Top-Right Quick Replace Pill -->
-                <div
-                  class="absolute top-4 right-4 z-20 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-obsidian/85 group-hover:bg-amberGlow text-warmSand group-hover:text-obsidian border border-white/15 backdrop-blur-md text-xs font-mono transition-all shadow-lg"
-                >
-                  <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
-                  <span>Ganti Foto</span>
-                </div>
-                <input id="upload-portrait" type="file" accept="image/*" class="hidden" />
-
-                <!-- Floating Editorial Badge inside Portrait -->
-                <div class="absolute bottom-4 inset-x-4 p-4 rounded-xl bg-obsidian/80 backdrop-blur-md border border-white/10 flex items-center justify-between pointer-events-none">
-                  <div>
-                    <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-amberGlow">The Photographer</p>
-                    <p class="font-serif text-lg text-warmSand mt-0.5">Dian Saputra</p>
-                  </div>
-                  <div class="text-right font-mono text-[10px] text-ashGray leading-relaxed">
-                    <p>VISUAL STORYTELLER</p>
-                    <p>INDONESIA</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SELECTED WORKS SECTION -->
-    <section id="work" class="py-20 md:py-28 px-5 sm:px-8 max-w-7xl mx-auto border-t border-white/[0.06]">
-      <!-- Section Header, Controls & Category Filter -->
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
-        <div class="space-y-3">
-          <p id="works-count-label" class="font-mono text-xs uppercase tracking-[0.25em] text-amberGlow">
-            Selected Archive (04 Works)
-          </p>
-          <h2 class="font-serif text-3xl sm:text-5xl text-warmSand font-normal">
-            Kotak Karya &amp; Galeri Terpilih
-          </h2>
-          <p class="text-sm sm:text-base text-ashGray max-w-xl">
-            Klik langsung pada <strong class="text-warmSand font-medium">kotak foto mana pun</strong> (atau seret file gambar dari perangkat Anda) untuk memasukkan dan mengganti foto hasil karya Anda secara instan.
-          </p>
-        </div>
-
-        <!-- Interactive Category Filters + Add Slot & Reset Controls -->
-        <div class="flex flex-col sm:items-end gap-3">
-          <div class="flex flex-wrap items-center gap-2.5" role="tablist" aria-label="Filter kategori fotografi">
-            <button
-              data-filter="all"
-              class="filter-btn active px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all duration-300 bg-amberGlow text-obsidian font-medium"
-            >
-              All Works
-            </button>
-            <button
-              data-filter="wildlife"
-              class="filter-btn px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all duration-300 bg-charcoal text-ashGray border border-white/10 hover:border-amberGlow/40 hover:text-warmSand"
-            >
-              Wildlife &amp; Macro
-            </button>
-            <button
-              data-filter="street"
-              class="filter-btn px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all duration-300 bg-charcoal text-ashGray border border-white/10 hover:border-amberGlow/40 hover:text-warmSand"
-            >
-              Street Documentary
-            </button>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button
-              id="add-slot-btn"
-              type="button"
-              class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono bg-moss/90 border border-amberGlow/40 text-warmSand hover:bg-amberGlow hover:text-obsidian transition-all"
-            >
-              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-              <span>Tambah Slot Karya</span>
-            </button>
-            <button
-              id="reset-gallery-btn"
-              type="button"
-              title="Kembalikan pengaturan awal"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-mono bg-charcoal border border-white/10 text-ashGray hover:text-warmSand hover:border-white/30 transition-all"
-            >
-              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-              <span>Reset</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Hidden Shared File Input for Gallery Slots -->
-      <input id="gallery-slot-file-input" type="file" accept="image/*" class="hidden" />
 
       <!-- Dynamic Asymmetric Editorial Gallery Grid -->
       <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start"></div>
@@ -478,26 +291,17 @@
     <section id="about" class="py-20 md:py-28 px-5 sm:px-8 max-w-7xl mx-auto border-t border-white/[0.06]">
       <div class="rounded-[2rem] bg-gradient-to-br from-charcoal via-moss/40 to-obsidian border border-white/10 p-7 sm:p-12 lg:p-16">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <!-- Left Visual Secondary Frame (Synced with Portrait Dropzone) -->
+          <!-- Left Visual Secondary Frame (Static — ganti 'src' di kode jika ingin berbeda) -->
           <div class="lg:col-span-5">
-            <div
-              onclick="document.getElementById('upload-portrait').click()"
-              title="Klik untuk mengganti foto profil"
-              class="relative rounded-2xl overflow-hidden border border-dashed border-white/20 hover:border-amberGlow aspect-[4/5] shadow-xl bg-obsidian cursor-pointer group transition-all"
-            >
+            <div class="relative rounded-2xl overflow-hidden border border-white/15 aspect-[4/5] shadow-xl bg-obsidian">
               <img
                 id="about-portrait-img"
                 src="45.jpg"
-                alt="Dian Saputra — Fotografer Dokumenter dan Makro"
-                onerror="this.classList.add('opacity-0')"
-                class="w-full h-full object-cover object-top scale-105 transition-transform duration-500 group-hover:scale-100"
+                alt="Desnos Abibararah — Fotografer Dokumenter dan Makro"
+                class="w-full h-full object-cover object-top"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent"></div>
-              <div class="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-obsidian/80 border border-white/15 text-[11px] font-mono text-warmSand group-hover:bg-amberGlow group-hover:text-obsidian transition-colors flex items-center gap-1.5">
-                <i data-lucide="camera" class="w-3.5 h-3.5"></i>
-                <span>Ganti Potret</span>
-              </div>
-              <div class="absolute bottom-5 left-5 right-5">
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent pointer-events-none"></div>
+              <div class="absolute bottom-5 left-5 right-5 pointer-events-none">
                 <p class="font-serif italic text-xl text-warmSand">
                   “Cahaya terbaik tidak selalu benderang; sering kali ia bersembunyi di celah bayangan.”
                 </p>
@@ -528,7 +332,7 @@
                   DS
                 </div>
                 <div>
-                  <p class="text-warmSand font-medium">Dian Saputra</p>
+                  <p class="text-warmSand font-medium">Desnos Abibararah</p>
                   <p class="text-xs text-ashGray font-mono">Based in Indonesia • Available Worldwide</p>
                 </div>
               </div>
@@ -737,7 +541,7 @@
     </div>
   </footer>
 
-  <!-- FULL-SCREEN INTERACTIVE LIGHTBOX MODAL -->
+  <!-- FULL-SCREEN INTERACTIVE LIGHTBOX MODAL (Read-Only View) -->
   <div
     id="lightbox"
     aria-hidden="true"
@@ -771,7 +575,7 @@
     <!-- Modal Content Container -->
     <div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center max-h-[90vh] overflow-y-auto p-1">
       <!-- Image Display -->
-      <div class="lg:col-span-7 flex flex-col items-center justify-center gap-3">
+      <div class="lg:col-span-7 flex flex-col items-center justify-center">
         <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-black shadow-2xl max-h-[60vh] lg:max-h-[76vh] w-full flex items-center justify-center">
           <img
             id="lightbox-img"
@@ -780,18 +584,10 @@
             class="max-h-[60vh] lg:max-h-[76vh] w-auto object-contain mx-auto"
           />
         </div>
-        <button
-          id="lightbox-replace-btn"
-          type="button"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-charcoal border border-amberGlow/40 text-xs font-mono text-amberGlow hover:bg-amberGlow hover:text-obsidian transition-colors"
-        >
-          <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
-          <span>Ganti Foto Pada Slot Ini</span>
-        </button>
       </div>
 
-      <!-- EXIF & Editable Story Panel -->
-      <div class="lg:col-span-5 space-y-4 bg-charcoal/90 border border-white/10 rounded-3xl p-6 sm:p-7">
+      <!-- EXIF & Story Panel (Static Read-Only) -->
+      <div class="lg:col-span-5 space-y-5 bg-charcoal/90 border border-white/10 rounded-3xl p-6 sm:p-8">
         <div class="flex items-center justify-between">
           <span
             id="lightbox-category"
@@ -802,82 +598,48 @@
           <span id="lightbox-counter" class="font-mono text-xs text-ashGray">01 / 04</span>
         </div>
 
-        <!-- Editable Title & Story -->
-        <div class="space-y-2">
-          <label for="lightbox-title-input" class="block font-mono text-[10px] uppercase tracking-wider text-ashGray">
-            Judul Karya (Dapat Diedit)
-          </label>
-          <input
-            id="lightbox-title-input"
-            type="text"
-            class="w-full bg-obsidian/80 border border-white/10 focus:border-amberGlow rounded-xl px-3.5 py-2 font-serif text-2xl sm:text-3xl text-warmSand focus:outline-none"
-          />
-        </div>
+        <h3 id="lightbox-title" class="font-serif text-3xl sm:text-4xl text-warmSand leading-tight">
+          Title
+        </h3>
 
-        <div class="space-y-1.5">
-          <label for="lightbox-story-input" class="block font-mono text-[10px] uppercase tracking-wider text-ashGray">
-            Catatan / Cerita Foto
-          </label>
-          <textarea
-            id="lightbox-story-input"
-            rows="3"
-            class="w-full bg-obsidian/80 border border-white/10 focus:border-amberGlow rounded-xl px-3.5 py-2 text-xs sm:text-sm text-ashGray focus:text-warmSand leading-relaxed focus:outline-none resize-none"
-          ></textarea>
-        </div>
+        <p id="lightbox-story" class="text-sm text-ashGray leading-relaxed font-light">
+          Story description.
+        </p>
 
         <!-- Technical EXIF Grid -->
-        <div class="pt-3 border-t border-white/10 grid grid-cols-2 gap-2.5 font-mono text-xs">
-          <div class="p-2.5 rounded-xl bg-obsidian/80 border border-white/[0.06]">
-            <label for="lightbox-lens-input" class="block text-[10px] text-ashGray uppercase">Lens &amp; Focal</label>
-            <input
-              id="lightbox-lens-input"
-              type="text"
-              class="w-full bg-transparent text-warmSand mt-0.5 focus:outline-none focus:text-amberGlow"
-            />
+        <div class="pt-4 border-t border-white/10 grid grid-cols-2 gap-3 font-mono text-xs">
+          <div class="p-3 rounded-xl bg-obsidian/80 border border-white/[0.06]">
+            <p class="text-[10px] text-ashGray uppercase">Lens &amp; Focal</p>
+            <p id="lightbox-lens" class="text-warmSand mt-1">—</p>
           </div>
-          <div class="p-2.5 rounded-xl bg-obsidian/80 border border-white/[0.06]">
-            <label for="lightbox-exposure-input" class="block text-[10px] text-ashGray uppercase">Exposure</label>
-            <input
-              id="lightbox-exposure-input"
-              type="text"
-              class="w-full bg-transparent text-warmSand mt-0.5 focus:outline-none focus:text-amberGlow"
-            />
+          <div class="p-3 rounded-xl bg-obsidian/80 border border-white/[0.06]">
+            <p class="text-[10px] text-ashGray uppercase">Exposure</p>
+            <p id="lightbox-exposure" class="text-warmSand mt-1">—</p>
           </div>
-          <div class="p-2.5 rounded-xl bg-obsidian/80 border border-white/[0.06]">
-            <label for="lightbox-iso-input" class="block text-[10px] text-ashGray uppercase">Sensitivity</label>
-            <input
-              id="lightbox-iso-input"
-              type="text"
-              class="w-full bg-transparent text-warmSand mt-0.5 focus:outline-none focus:text-amberGlow"
-            />
+          <div class="p-3 rounded-xl bg-obsidian/80 border border-white/[0.06]">
+            <p class="text-[10px] text-ashGray uppercase">Sensitivity</p>
+            <p id="lightbox-iso" class="text-warmSand mt-1">—</p>
           </div>
-          <div class="p-2.5 rounded-xl bg-obsidian/80 border border-white/[0.06]">
+          <div class="p-3 rounded-xl bg-obsidian/80 border border-white/[0.06]">
             <p class="text-[10px] text-ashGray uppercase">Edition</p>
-            <p class="text-amberGlow mt-0.5">Signed Print (1/15)</p>
+            <p class="text-amberGlow mt-1">Signed Print (1/15)</p>
           </div>
         </div>
 
-        <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
-          <button
-            id="lightbox-save-meta-btn"
-            type="button"
-            class="flex-1 py-3 px-4 rounded-full bg-moss border border-amberGlow/50 text-warmSand font-mono text-xs uppercase tracking-wider hover:bg-amberGlow hover:text-obsidian transition-colors"
-          >
-            Simpan Info
-          </button>
+        <div class="pt-2">
           <button
             id="lightbox-inquire-btn"
             type="button"
-            class="flex-1 py-3 px-4 rounded-full bg-warmSand text-obsidian font-medium text-xs uppercase tracking-wider hover:bg-amberGlow transition-colors"
+            class="w-full py-3.5 px-6 rounded-full bg-warmSand text-obsidian font-medium text-xs uppercase tracking-wider hover:bg-amberGlow transition-colors"
           >
-            Pesan Cetakan
+            Pesan Cetakan Karya Ini
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Custom Toast Notification (No alert() used) -->
+  <!-- Custom Toast Notification -->
   <div
     id="toast"
     role="status"
@@ -893,16 +655,13 @@
   </div>
 
   <script>
-    // Storage Keys for Persistent Local Portfolio Data
-    const STORAGE_PORTRAIT_KEY = 'ds_visuals_portrait_v1';
-    const STORAGE_WORKS_KEY = 'ds_visuals_works_v1';
-
-    // Default Curated Portfolio Works Data
-    const defaultWorksData = [
+    // =========================================================================
+    // DAFTAR KARYA — Ganti 'src', judul, cerita, dan EXIF langsung di sini saja
+    // =========================================================================
+    const worksData = [
       {
         id: 'work-1',
         src: '14.jpg',
-        hasCustomImage: false,
         filterKey: 'wildlife',
         category: 'Wildlife & Macro',
         title: '01. Night Fauna — Tree Frog',
@@ -915,7 +674,6 @@
       {
         id: 'work-2',
         src: '16.jpg',
-        hasCustomImage: false,
         filterKey: 'wildlife',
         category: 'Wildlife & Macro',
         title: '02. Canopy Watcher — Forest Lizard',
@@ -928,7 +686,6 @@
       {
         id: 'work-3',
         src: '20.jpg',
-        hasCustomImage: false,
         filterKey: 'street',
         category: 'Street Documentary',
         title: '03. Urban Pulse — Jakarta Street',
@@ -941,7 +698,6 @@
       {
         id: 'work-4',
         src: '22.jpg',
-        hasCustomImage: false,
         filterKey: 'wildlife',
         category: 'Botanical Macro',
         title: '04. Morning Dew — Botanical Macro',
@@ -953,193 +709,11 @@
       },
     ];
 
-    // Load saved works or clone defaults
-    let worksData = loadWorksFromStorage();
     let activeCategoryFilter = 'all';
-    let targetUploadSlotIndex = null;
     let currentWorkIndex = 0;
 
-    function loadWorksFromStorage() {
-      try {
-        const raw = localStorage.getItem(STORAGE_WORKS_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
-      } catch (e) {
-        console.warn('Gagal memuat data galeri dari penyimpanan lokal:', e);
-      }
-      return JSON.parse(JSON.stringify(defaultWorksData));
-    }
-
-    function saveWorksToStorage() {
-      try {
-        localStorage.setItem(STORAGE_WORKS_KEY, JSON.stringify(worksData));
-      } catch (e) {
-        showToast(
-          'Catatan Penyimpanan',
-          'Foto tampil di sesi ini, namun ukuran file terlalu besar untuk disimpan permanen di cache browser.'
-        );
-      }
-    }
-
-    // Compress / resize large camera photos slightly so localStorage persists reliably without losing visual crispness
-    function processImageFile(file, maxDimension = 1600) {
-      return new Promise((resolve, reject) => {
-        if (!file || !file.type.startsWith('image/')) {
-          reject(new Error('File bukan format gambar yang valid.'));
-          return;
-        }
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            let { width, height } = img;
-            if (width > maxDimension || height > maxDimension) {
-              if (width > height) {
-                height = Math.round((height * maxDimension) / width);
-                width = maxDimension;
-              } else {
-                width = Math.round((width * maxDimension) / height);
-                height = maxDimension;
-              }
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
-            resolve(canvas.toDataURL('image/jpeg', 0.88));
-          };
-          img.onerror = () => resolve(e.target.result);
-          img.src = e.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    // PORTRAIT DROPZONE (Click + Drag & Drop + Persistence)
-    const portraitDropzone = document.getElementById('portrait-dropzone');
-    const uploadPortraitInput = document.getElementById('upload-portrait');
-    const heroPortraitImg = document.getElementById('hero-portrait-img');
-    const aboutPortraitImg = document.getElementById('about-portrait-img');
-    const portraitPlaceholderOverlay = document.getElementById('portrait-placeholder-overlay');
-
-    function applyPortraitDataUrl(dataUrl, persist = true) {
-      heroPortraitImg.classList.remove('opacity-0');
-      heroPortraitImg.src = dataUrl;
-      if (aboutPortraitImg) {
-        aboutPortraitImg.classList.remove('opacity-0');
-        aboutPortraitImg.src = dataUrl;
-      }
-      // Make overlay subtle on hover once user photo is loaded
-      if (portraitPlaceholderOverlay) {
-        portraitPlaceholderOverlay.classList.remove('bg-obsidian/55');
-        portraitPlaceholderOverlay.classList.add('opacity-0', 'group-hover:opacity-100', 'bg-obsidian/65');
-      }
-      if (persist) {
-        try {
-          localStorage.setItem(STORAGE_PORTRAIT_KEY, dataUrl);
-        } catch (e) {
-          console.warn('Portrait terlalu besar untuk localStorage');
-        }
-      }
-    }
-
-    // Restore saved portrait if available
-    const savedPortrait = localStorage.getItem(STORAGE_PORTRAIT_KEY);
-    if (savedPortrait) {
-      applyPortraitDataUrl(savedPortrait, false);
-    }
-
-    async function handlePortraitFile(file) {
-      try {
-        const optimizedDataUrl = await processImageFile(file, 1400);
-        applyPortraitDataUrl(optimizedDataUrl, true);
-        showToast('Potret Profil Diperbarui', `Foto "${file.name}" berhasil dipasang di profil & bagian About.`);
-      } catch (err) {
-        showToast('Format Tidak Didukung', 'Silakan pilih file gambar (JPG, PNG, atau WEBP).');
-      }
-    }
-
-    portraitDropzone.addEventListener('click', () => {
-      uploadPortraitInput.click();
-    });
-
-    portraitDropzone.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        uploadPortraitInput.click();
-      }
-    });
-
-    uploadPortraitInput.addEventListener('change', (e) => {
-      if (e.target.files && e.target.files[0]) {
-        handlePortraitFile(e.target.files[0]);
-        e.target.value = '';
-      }
-    });
-
-    // Drag & Drop events for Portrait Box
-    ['dragenter', 'dragover'].forEach((evtName) => {
-      portraitDropzone.addEventListener(evtName, (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        portraitDropzone.classList.add('dropzone-active');
-      });
-    });
-
-    ['dragleave', 'drop'].forEach((evtName) => {
-      portraitDropzone.addEventListener(evtName, (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        portraitDropzone.classList.remove('dropzone-active');
-      });
-    });
-
-    portraitDropzone.addEventListener('drop', (e) => {
-      const files = e.dataTransfer?.files;
-      if (files && files[0]) {
-        handlePortraitFile(files[0]);
-      }
-    });
-
-    // GALLERY DYNAMIC RENDERER (Every card is an interactive upload dropzone + lightbox + inline editable)
     const galleryGrid = document.getElementById('gallery-grid');
-    const gallerySlotFileInput = document.getElementById('gallery-slot-file-input');
     const worksCountLabel = document.getElementById('works-count-label');
-
-    function triggerSlotUpload(index) {
-      targetUploadSlotIndex = index;
-      gallerySlotFileInput.click();
-    }
-
-    async function handleSlotImageFile(index, file) {
-      if (index === null || index === undefined || !worksData[index]) return;
-      try {
-        const optimizedDataUrl = await processImageFile(file, 1600);
-        worksData[index].src = optimizedDataUrl;
-        worksData[index].hasCustomImage = true;
-        saveWorksToStorage();
-        renderGallery();
-
-        // Update lightbox immediately if open on this index
-        if (!lightbox.classList.contains('hidden') && currentWorkIndex === index) {
-          lightboxImg.src = optimizedDataUrl;
-        }
-        showToast('Karya Berhasil Dimasukkan', `Foto "${file.name}" dipasang ke slot ${worksData[index].title}.`);
-      } catch (err) {
-        showToast('Format Tidak Didukung', 'Silakan pilih file gambar (JPG, PNG, atau WEBP).');
-      }
-    }
-
-    gallerySlotFileInput.addEventListener('change', (e) => {
-      if (e.target.files && e.target.files[0] && targetUploadSlotIndex !== null) {
-        handleSlotImageFile(targetUploadSlotIndex, e.target.files[0]);
-        e.target.value = '';
-      }
-    });
 
     function renderGallery() {
       galleryGrid.innerHTML = '';
@@ -1148,10 +722,9 @@
         .map((item, idx) => ({ item, idx }))
         .filter(({ item }) => activeCategoryFilter === 'all' || item.filterKey === activeCategoryFilter);
 
-      worksCountLabel.textContent = `Selected Archive (${String(worksData.length).padStart(2, '0')} Slots)`;
+      worksCountLabel.textContent = `Selected Archive (${String(worksData.length).padStart(2, '0')} Works)`;
 
       filteredItems.forEach(({ item, idx }, visualPos) => {
-        // Editorial asymmetric grid spans matching 7/5/5/7 rhythm
         const pattern = visualPos % 4;
         let spanClasses = 'md:col-span-6';
         if (pattern === 0) spanClasses = 'md:col-span-7';
@@ -1160,9 +733,7 @@
         else if (pattern === 3) spanClasses = 'md:col-span-7 md:mt-10';
 
         const card = document.createElement('article');
-        card.className = `photo-card group ${spanClasses} rounded-3xl bg-charcoal/85 border border-dashed ${
-          item.hasCustomImage ? 'border-white/15' : 'border-amberGlow/40'
-        } overflow-hidden shadow-2xl transition-all duration-300 hover:border-amberGlow cursor-pointer relative`;
+        card.className = `photo-card group ${spanClasses} rounded-3xl bg-charcoal/85 border border-white/10 hover:border-amberGlow/50 overflow-hidden shadow-2xl transition-all duration-300 cursor-pointer relative`;
         card.setAttribute('data-index', idx);
 
         card.innerHTML = `
@@ -1170,53 +741,18 @@
             <img
               src="${item.src}"
               alt="${item.title}"
-              onerror="this.classList.add('opacity-0')"
-              class="photo-card-img w-full h-full object-cover ${item.hasCustomImage ? '' : 'opacity-80'}"
+              class="photo-card-img w-full h-full object-cover"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/25 to-black/25 pointer-events-none"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-black/20 opacity-85 group-hover:opacity-65 transition-opacity pointer-events-none"></div>
 
-            <!-- Center Interactive Upload Box Prompt (Always visible when empty, appears on hover once filled) -->
-            <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center transition-all duration-300 ${
-              item.hasCustomImage
-                ? 'opacity-0 group-hover:opacity-100 bg-obsidian/60 backdrop-blur-[2px]'
-                : 'bg-obsidian/45 group-hover:bg-obsidian/65'
-            }">
-              <div class="w-12 h-12 rounded-2xl bg-charcoal/95 border border-amberGlow/60 flex items-center justify-center text-amberGlow mb-3 shadow-xl group-hover:scale-110 transition-transform">
-                <i data-lucide="image-plus" class="w-5 h-5"></i>
-              </div>
-              <span class="px-4 py-2 rounded-full bg-amberGlow text-obsidian font-mono text-[11px] font-medium uppercase tracking-wider shadow-lg">
-                Klik / Drag Foto Karya
-              </span>
-              <p class="text-[11px] text-warmSand/90 mt-2 max-w-[210px]">
-                Klik area ini atau seret file gambar dari komputer Anda
-              </p>
-            </div>
-
-            <!-- Top Action Bar: Category Pill + Lightbox/Detail Button -->
-            <div class="absolute top-4 inset-x-4 z-20 flex items-center justify-between gap-2">
+            <!-- Top Action Bar: Category Pill + Expand Icon -->
+            <div class="absolute top-4 inset-x-4 z-10 flex items-center justify-between gap-2">
               <span class="px-3.5 py-1.5 rounded-full bg-obsidian/80 backdrop-blur-md border border-white/10 font-mono text-[11px] uppercase tracking-wider text-warmSand">
                 ${item.category}
               </span>
-              <div class="flex items-center gap-2">
-                <button
-                  type="button"
-                  data-action="upload"
-                  title="Pilih file foto untuk slot ini"
-                  class="px-3 py-1.5 rounded-full bg-obsidian/85 hover:bg-amberGlow text-warmSand hover:text-obsidian border border-white/15 backdrop-blur-md font-mono text-[11px] flex items-center gap-1.5 transition-colors"
-                >
-                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                  <span>Ganti</span>
-                </button>
-                <button
-                  type="button"
-                  data-action="detail"
-                  title="Perbesar & edit judul/EXIF karya"
-                  class="px-3 py-1.5 rounded-full bg-obsidian/85 hover:bg-warmSand text-warmSand hover:text-obsidian border border-white/15 backdrop-blur-md font-mono text-[11px] flex items-center gap-1.5 transition-colors"
-                >
-                  <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                  <span>Detail</span>
-                </button>
-              </div>
+              <span class="w-9 h-9 rounded-full bg-obsidian/80 backdrop-blur-md border border-white/10 flex items-center justify-center text-warmSand group-hover:bg-amberGlow group-hover:text-obsidian transition-colors">
+                <i data-lucide="maximize-2" class="w-4 h-4"></i>
+              </span>
             </div>
 
             <!-- Bottom Metadata Overlay -->
@@ -1238,79 +774,13 @@
           </div>
         `;
 
-        // Clicking card opens file upload directly; clicking "Detail" opens Lightbox
-        card.addEventListener('click', (e) => {
-          const detailBtn = e.target.closest('[data-action="detail"]');
-          if (detailBtn) {
-            e.stopPropagation();
-            openLightbox(idx);
-            return;
-          }
-          triggerSlotUpload(idx);
-        });
-
-        // Drag & Drop directly onto each gallery card
-        ['dragenter', 'dragover'].forEach((evtName) => {
-          card.addEventListener(evtName, (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            card.classList.add('dropzone-active');
-          });
-        });
-
-        ['dragleave', 'drop'].forEach((evtName) => {
-          card.addEventListener(evtName, (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            card.classList.remove('dropzone-active');
-          });
-        });
-
-        card.addEventListener('drop', (e) => {
-          const files = e.dataTransfer?.files;
-          if (files && files[0]) {
-            handleSlotImageFile(idx, files[0]);
-          }
-        });
-
+        // Klik kartu langsung membuka Lightbox
+        card.addEventListener('click', () => openLightbox(idx));
         galleryGrid.appendChild(card);
       });
 
-      // Re-initialize Lucide icons for newly rendered cards
       lucide.createIcons();
     }
-
-    // Add Extra Artwork Slot Button
-    document.getElementById('add-slot-btn').addEventListener('click', () => {
-      const nextNum = String(worksData.length + 1).padStart(2, '0');
-      const newWork = {
-        id: `work-${Date.now()}`,
-        src: '',
-        hasCustomImage: false,
-        filterKey: 'wildlife',
-        category: 'Fine Art Series',
-        title: `${nextNum}. Karya Baru — DS Visuals`,
-        story: 'Klik kotak foto ini untuk mengunggah karya terbaru Anda dan sunting deskripsinya melalui tombol Detail.',
-        lens: '50mm f/1.4',
-        exposure: 'f/2.0 • 1/250s',
-        iso: 'ISO 400',
-      };
-      worksData.push(newWork);
-      saveWorksToStorage();
-      renderGallery();
-      showToast('Slot Karya Ditambahkan', `Kotak foto #${nextNum} siap diisi dengan karya Anda.`);
-    });
-
-    // Reset Gallery & Portrait to Defaults
-    document.getElementById('reset-gallery-btn').addEventListener('click', () => {
-      localStorage.removeItem(STORAGE_WORKS_KEY);
-      localStorage.removeItem(STORAGE_PORTRAIT_KEY);
-      worksData = JSON.parse(JSON.stringify(defaultWorksData));
-      heroPortraitImg.src = '45.jpg';
-      if (aboutPortraitImg) aboutPortraitImg.src = '45.jpg';
-      renderGallery();
-      showToast('Portofolio Direset', 'Semua slot foto telah dikembalikan ke pengaturan awal.');
-    });
 
     // Mobile Menu Toggle
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -1327,7 +797,6 @@
 
     // Interactive Category Filter
     const filterButtons = document.querySelectorAll('.filter-btn');
-
     filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         activeCategoryFilter = btn.getAttribute('data-filter');
@@ -1343,33 +812,31 @@
       });
     });
 
-    // Lightbox Functionality with Inline Metadata Editing & Photo Replacement
+    // Lightbox Functionality (Read-Only)
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const lightboxCategory = document.getElementById('lightbox-category');
     const lightboxCounter = document.getElementById('lightbox-counter');
-    const lightboxTitleInput = document.getElementById('lightbox-title-input');
-    const lightboxStoryInput = document.getElementById('lightbox-story-input');
-    const lightboxLensInput = document.getElementById('lightbox-lens-input');
-    const lightboxExposureInput = document.getElementById('lightbox-exposure-input');
-    const lightboxIsoInput = document.getElementById('lightbox-iso-input');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxStory = document.getElementById('lightbox-story');
+    const lightboxLens = document.getElementById('lightbox-lens');
+    const lightboxExposure = document.getElementById('lightbox-exposure');
+    const lightboxIso = document.getElementById('lightbox-iso');
     const lightboxInquireBtn = document.getElementById('lightbox-inquire-btn');
-    const lightboxReplaceBtn = document.getElementById('lightbox-replace-btn');
-    const lightboxSaveMetaBtn = document.getElementById('lightbox-save-meta-btn');
 
     function openLightbox(index) {
       currentWorkIndex = index;
       const item = worksData[index];
 
-      lightboxImg.src = item.src || 'https://placehold.co/800x1000/121614/C89B6E?text=Belum+Ada+Foto';
+      lightboxImg.src = item.src;
       lightboxImg.alt = item.title;
       lightboxCategory.textContent = item.category;
       lightboxCounter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(worksData.length).padStart(2, '0')}`;
-      lightboxTitleInput.value = item.title;
-      lightboxStoryInput.value = item.story;
-      lightboxLensInput.value = item.lens;
-      lightboxExposureInput.value = item.exposure;
-      lightboxIsoInput.value = item.iso;
+      lightboxTitle.textContent = item.title;
+      lightboxStory.textContent = item.story;
+      lightboxLens.textContent = item.lens;
+      lightboxExposure.textContent = item.exposure;
+      lightboxIso.textContent = item.iso;
 
       lightbox.classList.remove('hidden');
       lightbox.classList.add('flex');
@@ -1383,23 +850,6 @@
       lightbox.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
     }
-
-    lightboxReplaceBtn.addEventListener('click', () => {
-      triggerSlotUpload(currentWorkIndex);
-    });
-
-    lightboxSaveMetaBtn.addEventListener('click', () => {
-      const item = worksData[currentWorkIndex];
-      if (!item) return;
-      item.title = lightboxTitleInput.value.trim() || item.title;
-      item.story = lightboxStoryInput.value.trim() || item.story;
-      item.lens = lightboxLensInput.value.trim() || item.lens;
-      item.exposure = lightboxExposureInput.value.trim() || item.exposure;
-      item.iso = lightboxIsoInput.value.trim() || item.iso;
-      saveWorksToStorage();
-      renderGallery();
-      showToast('Informasi Karya Disimpan', `Perubahan untuk "${item.title}" telah diterapkan.`);
-    });
 
     document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
 
@@ -1415,17 +865,12 @@
       openLightbox(nextIdx);
     });
 
-    // Close lightbox when clicking backdrop
     lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) {
-        closeLightbox();
-      }
+      if (e.target === lightbox) closeLightbox();
     });
 
-    // Keyboard navigation for Lightbox (ignore when typing in inputs)
     document.addEventListener('keydown', (e) => {
       if (lightbox.classList.contains('hidden')) return;
-      if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
       if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowLeft') {
         openLightbox((currentWorkIndex - 1 + worksData.length) % worksData.length);
@@ -1491,7 +936,7 @@
       this.reset();
     });
 
-    // Initial Gallery Render
+    // Initial Render
     renderGallery();
   </script>
 </body>
